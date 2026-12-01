@@ -16,7 +16,8 @@ filetype plugin indent on
 syntax on
 "nnoremap <silent> <Esc><Esc> :nohlsearch<CR>
 "nnoremap <silent> <leader><Space> :nohlsearch<CR>
-nnoremap <silent> <leader>h :nohlsearch<CR>
+"nnoremap <silent> <leader>h :nohlsearch<CR>
+nnoremap <silent> <C-l> :<C-u>nohlsearch<CR><C-l>
 "nnoremap <silent> <C-l> :nohlsearch<CR>:<C-u>redraw!<CR>
 tnoremap <silent> <Esc> <C-w>N
 "inoremap jj <Plug>(skk-disable-im)<Esc>
@@ -101,10 +102,12 @@ Plug 'tpope/vim-surround'
 "Plug 'tpope/vim-sensible'
 Plug 'tpope/vim-fugitive'
 Plug 'tpope/vim-unimpaired'
+Plug 'tpope/vim-abolish'
 
 " Kana Natsuno
 Plug 'kana/vim-textobj-entire'
 Plug 'kana/vim-textobj-user'
+Plug 'kana/vim-textobj-lastpat'
 
 " Copilot
 "Plug 'github/copilot.vim'

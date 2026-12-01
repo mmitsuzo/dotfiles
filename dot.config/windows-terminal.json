@@ -1,0 +1,104 @@
+{
+    "schemes":
+    [
+        {
+            "name": "KanagawaWave",
+
+            "cursorColor": "#C8C093",
+            "selectionBackground": "#2D4F67",
+
+            "background": "#1F1F28",
+            "foreground": "#DCD7BA",
+
+            "black": "#090618",
+            "blue": "#7E9CD8",
+            "cyan": "#6A9589",
+            "green": "#76946A",
+            "purple": "#957FB8",
+            "red": "#C34043",
+            "white": "#C8C093",
+            "yellow": "#C0A36E",
+            "brightBlack": "#727169",
+            "brightBlue": "#7FB4CA",
+            "brightCyan": "#7AA89F",
+            "brightGreen": "#98BB6C",
+            "brightPurple": "#938AA9",
+            "brightRed": "#E82424",
+            "brightWhite": "#DCD7BA",
+            "brightYellow": "#E6C384"
+        },
+        {
+            "name": "KanagawaDragon",
+
+            "cursorColor": "#c5c9c5",
+            "selectionBackground": "#223249",
+
+            "background": "#181616",
+            "foreground": "#C8C093",
+
+            "black": "#0d0c0c",
+            "blue": "#8ba4b0",
+            "cyan": "#8ea4a2",
+            "green": "#8a9a7b",
+            "purple": "#a292a3",
+            "red": "#c4746e",
+            "white": "#C8C093",
+            "yellow": "#c4b28a",
+            "brightBlack": "#a6a69c",
+            "brightBlue": "#7FB4CA",
+            "brightCyan": "#7AA89F",
+            "brightGreen": "#87a987",
+            "brightPurple": "#8992a7",
+            "brightRed": "#E46876",
+            "brightWhite": "#c5c9c5",
+            "brightYellow": "#E6C384"
+        },
+        {
+            "name": "KanagawaLotus",
+
+            "cursorColor": "#C9CBD1",
+            "selectionBackground": "#B5CBD2",
+
+            "background": "#F2ECBC",
+            "foreground": "#545464",
+
+            "black": "#1F1F28",
+            "blue": "#4D699B",
+            "cyan": "#597B75",
+            "green": "#6F894E",
+            "purple": "#B35B79",
+            "red": "#C84053",
+            "white": "#545464",
+            "yellow": "#77713F",
+            "brightBlack": "#8A8980",
+            "brightBlue": "#6693BF",
+            "brightCyan": "#5E857A",
+            "brightGreen": "#6E915F",
+            "brightPurple": "#624C83",
+            "brightRed": "#D7474B",
+            "brightWhite": "#43436C",
+            "brightYellow": "#836F4A"
+        },
+        {
+            "name": "Iceberg",
+            "foreground": "#c6c8d1",
+            "background": "#161821",
+            "black": "#161821",
+            "red": "#e27878",
+            "green": "#b4be82",
+            "yellow": "#e2a478",
+            "blue": "#84a0c6",
+            "purple": "#a093c7",
+            "cyan": "#89b8c2",
+            "white": "#c6c8d1",
+            "brightBlack": "#6b7089",
+            "brightRed": "#e98989",
+            "brightGreen": "#c0ca8e",
+            "brightYellow": "#e9b189",
+            "brightBlue": "#91acd1",
+            "brightPurple": "#ada0d3",
+            "brightCyan": "#95c4ce",
+            "brightWhite": "#d2d4de"
+        }
+    ]
+}
