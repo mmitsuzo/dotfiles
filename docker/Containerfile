@@ -1,0 +1,57 @@
+FROM ubuntu:latest
+
+ARG HOME_DIR="/home/ubuntu"
+#ARG LANG="C.UTF-8"
+
+#ENV LANG=${LANG}
+ENV LANG="C.UTF-8"
+ENV TZ=JST-9
+ENV DEBIAN_FRONTEND=noninteractive
+
+RUN apt update
+RUN apt upgrade -y
+RUN apt install unminimize -y
+RUN yes | unminimize
+RUN apt install -y \
+    software-properties-common \
+    sudo apt-utils apt-file psmisc wget curl \
+    man-db manpages manpages-dev manpages-posix manpages-posix-dev \
+    bzip2 bzip2-doc file zip unzip \
+    gawk gawk-doc \
+    git git-doc \
+    binutils clang clang-format clang-tidy make
+
+ENV DEBIAN_FRONTEND=
+RUN echo "ubuntu:ubuntu" | chpasswd
+USER ubuntu
+WORKDIR ${HOME_DIR}
+ENV HOME=${HOME_DIR}
+#ENV LANG=${LANG}
+ENV PATH="${PATH}:${HOME}/.local/bin"
+
+RUN mkdir ${HOME}/work
+RUN mkdir -p -m 700 ${HOME}/.ssh && ssh-keyscan github.com >> ~/.ssh/known_hosts
+COPY --chmod=600 --chown=ubuntu:ubuntu ./id_rsa ${HOME}/.ssh/id_rsa
+COPY --chmod=600 --chown=ubuntu:ubuntu ./id_rsa.pub ${HOME}/.ssh/id_rsa.pub
+RUN git config --global user.name "mmitsuzo"
+RUN git config --global user.email "37958812+mmitsuzo@users.noreply.github.com"
+
+RUN mkdir -p ${HOME_DIR}/.local/src
+WORKDIR ${HOME_DIR}/.local/src
+RUN git clone https://github.com/vim/vim.git
+WORKDIR ${HOME_DIR}/.local/src/vim
+RUN ./configure --prefix=${HOME_DIR}/.local && make -j4 && make install
+
+RUN mkdir -p ${HOME_DIR}/git-work
+WORKDIR ${HOME_DIR}/git-work
+RUN git clone git@github.com:mmitsuzo/dotfiles.git
+#RUN git clone https://github.com/mmitsuzo/dotfiles.git
+WORKDIR ${HOME_DIR}/git-work/dotfiles
+RUN sh scripts/install.sh
+RUN sh scripts/install-vim-plug.sh
+RUN sh scripts/install-go.sh
+RUN sh scripts/install-nodejs.sh
+ENV PATH="${PATH}:${HOME}/.local/src/go/bin"
+ENV PATH="${PATH}:${HOME}/.local/src/node/bin"
+
+WORKDIR ${HOME_DIR}
