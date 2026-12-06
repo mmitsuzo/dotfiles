@@ -37,9 +37,9 @@ TARGET="go${VERSION}.${OS}-${ARCH}.${EXT}"
 ZIPURL="https://go.dev/dl/${TARGET}"
 ZIPFILE="${SRCDIR}/${TARGET}"
 
-if [ "${EXT}" == "zip" ]; then
+if [ "${EXT}" = "zip" ]; then
 	curl --create-dirs -L -o "${ZIPFILE}" "${ZIPURL}" && unzip -d "${SRCDIR}" "${ZIPFILE}"
-elif [ "${EXT}" == "tar.gz" ]; then
+elif [ "${EXT}" = "tar.gz" ]; then
 	curl --create-dirs -L -o "${ZIPFILE}" "${ZIPURL}" && tar -xavf "${ZIPFILE}" -C "${SRCDIR}"
 else
 	echo "EXT: ${EXT} is not supported."
