@@ -35,6 +35,6 @@ elif [ "${EXT}" = "tar.xz" ]; then
 	if [ -L "${SRCDIR}/node" ]; then
 		rm "${SRCDIR}/node"
 	fi
-	ln -s "${SRCDIR}/${TARGET} ${SRCDIR}/node"
+	ln -s "${SRCDIR}/${TARGET}" "${SRCDIR}/node"
 fi
 
