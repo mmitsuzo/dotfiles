@@ -82,7 +82,7 @@ autocmd FileType qf nnoremap <buffer> K k<CR>zz<C-w>p
 "autocmd FileType qf setlocal statusline+=\ %L
 
 " Plugins will be downloaded under the specified directory.
-call plug#begin(has('nvim') ? stdpath('data') . '/plugged' : '~/.config/vim/plugged')
+call plug#begin(has('nvim') ? stdpath('data') . '/plugged' : expand('~/.config/vim/plugged'))
 " Declare the list of plugins.
 
 " mmitsuzo
@@ -157,11 +157,11 @@ call plug#end()
 "### skk ###
 "###########
 if !filereadable(expand('~/.skk/SKK-JISYO.L'))
-  call mkdir('~/.skk', 'p')
-  call system('cd ~/.skk/ && wget http://openlab.jp/skk/dic/SKK-JISYO.L.gz && gzip -d SKK-JISYO.L.gz')
+  call mkdir(expand('~/.skk'), 'p')
+  call system('cd ' . expand('~/.skk/') . ' && wget http://openlab.jp/skk/dic/SKK-JISYO.L.gz && gzip -d SKK-JISYO.L.gz')
 endif
-let g:skk_jisyo = "~/.skk/my_jisyo"
-let g:skk_large_jisyo = "~/.skk/SKK-JISYO.L"
+let g:skk_jisyo = expand('~/.skk/my_jisyo')
+let g:skk_large_jisyo = expand('~/.skk/SKK-JISYO.L')
 "let g:skk_auto_save_jisyo = 1
 let g:skk_auto_save_jisyo = -1
 let g:skk_sticky_key = ';'
@@ -182,12 +182,12 @@ let g:skk_abbrev_mode_string = 'aあ'
 "### eskk ###
 "############
 "if !filereadable(expand('~/.skk/SKK-JISYO.L'))
-"  call mkdir('~/.skk', 'p')
-"  call system('cd ~/.skk/ && wget http://openlab.jp/skk/dic/SKK-JISYO.L.gz && gzip -d SKK-JISYO.L.gz')
+"  call mkdir(expand('~/.skk'), 'p')
+"  call system('cd ' . expand('~/.skk/') . ' && wget http://openlab.jp/skk/dic/SKK-JISYO.L.gz && gzip -d SKK-JISYO.L.gz')
 "endif
-"let g:eskk#directory = "~/.skk"
-"let g:eskk#dictionary = { 'path': "~/.skk/my_jisyo", 'sorted': 1, 'encoding': 'utf-8',}
-"let g:eskk#large_dictionary = {'path': "~/.skk/SKK-JISYO.L", 'sorted': 1, 'encoding': 'euc-jp',}
+"let g:eskk#directory = expand('~/.skk')
+"let g:eskk#dictionary = { 'path': expand('~/.skk/my_jisyo'), 'sorted': 1, 'encoding': 'utf-8',}
+"let g:eskk#large_dictionary = {'path': expand('~/.skk/SKK-JISYO.L'), 'sorted': 1, 'encoding': 'euc-jp',}
 ""let g:eskk#egg_like_newline = 1
 "let g:eskk#immediately_dic_rw = 1
 "############
@@ -197,13 +197,13 @@ let g:skk_abbrev_mode_string = 'aあ'
 "#################
 "function! s:skkeleton_init() abort
 "  if !filereadable(expand('~/.skk/SKK-JISYO.L'))
-"    call mkdir('~/.skk', 'p')
-"    call system('cd ~/.skk/ && wget http://openlab.jp/skk/dic/SKK-JISYO.L.gz && gzip -d SKK-JISYO.L.gz')
+"    call mkdir(expand('~/.skk'), 'p')
+"    call system('cd ' . expand('~/.skk/') . ' && wget http://openlab.jp/skk/dic/SKK-JISYO.L.gz && gzip -d SKK-JISYO.L.gz')
 "  endif
 "  call skkeleton#config({
 "        \ 'eggLikeNewline': v:true,
-"        \ 'globalDictionaries': ['~/.skk/SKK-JISYO.L'],
-"        \ 'userDictionary': '~/.skk/my_jisyo'
+"        \ 'globalDictionaries': [expand('~/.skk/SKK-JISYO.L')],
+"        \ 'userDictionary': expand('~/.skk/my_jisyo')
 "        \ })
 "  call skkeleton#register_kanatable('rom', {
 "        \ "z\<Space>": ["\u3000", ''],
@@ -382,7 +382,7 @@ call CustomColorscheme()
 "" Grep for current file name (without extension)
 "nnoremap <leader>fc :execute 'Rg ' . expand('%:t:r')<CR>
 "" Find files in your Vim config
-"nnoremap <leader>fi :Files ~/.vim<CR>
+"nnoremap <leader>fi :Files expand('~')/.vim<CR>
 
 ""###########
 ""### LSP ###
