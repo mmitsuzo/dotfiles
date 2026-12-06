@@ -17,9 +17,9 @@ case "$(uname -m)" in
 esac
 
 EXT=""
-if [ "${OS}" == "windows" ]; then
+if [ "${OS}" = "windows" ]; then
 	EXT="zip"
-elif [ "${OS}" == "linux" ]; then
+elif [ "${OS}" = "linux" ]; then
 	EXT="tar.gz"
 else
 	echo "OS: ${OS} is not supported."
